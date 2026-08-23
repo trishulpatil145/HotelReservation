@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login - Gulbarga Palace</title>
+
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="login-image">
+
+            <img src="images/images (1).jpg">
+
+            <div class="image-overlay">
+
+                <h1>Gulbarga Palace</h1>
+
+                <p>
+                    Luxury Stay. Beautiful Memories.
+                </p>
+
+                <span>
+                    Welcome to our Hotel Reservation System
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="login-box">
+
+            <div class="hotel-logo">
+                🏨
+            </div>
+
+            <h2>Welcome Back</h2>
+
+            <p class="login-subtitle">
+                Login to manage your hotel reservation
+            </p>
+
+
+            <form id="loginForm">
+
+                <div class="input-group">
+
+                    <label>Username</label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Enter username"
+                        required
+                    >
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>Password</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter password"
+                        required
+                    >
+
+                </div>
+
+                <div class="remember">
+
+                    <label>
+
+                        <input
+                            type="checkbox"
+                            id="remember"
+                        >
+
+                    
+
+                    </label>
+
+                    <a href="#">
+                        Forgot Password?
+                    </a>
+
+                </div>
+
+
+                <!-- LOGIN BUTTON -->
+
+                <button
+                    type="submit"
+                    class="login-button"
+                >
+                    Login
+                </button>
+
+
+                <!-- ERROR MESSAGE -->
+
+                <p
+                    id="errorMessage"
+                    class="error-message"
+                ></p>
+
+            </form>
+
+
+            <div class="login-info">
+
+                <p>Demo Login</p>
+
+                <span>
+                    Username: <strong>admin</strong>
+                </span>
+
+                <span>
+                    Password: <strong>1234</strong>
+                </span>
+
+            </div>
+
+
+            <p class="copyright">
+                © 2026 Gulbarga Palace Hotel
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        document
+            .getElementById("loginForm")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                const username =
+                    document.getElementById("username").value;
+
+                const password =
+                    document.getElementById("password").value;
+
+                const errorMessage =
+                    document.getElementById("errorMessage");
+
+
+                if (
+                    username === "admin" &&
+                    password === "1234"
+                ) {
+
+                    sessionStorage.setItem(
+                        "loggedIn",
+                        "true"
+                    );
+
+                    window.location.href =
+                        "index.html";
+
+                } else {
+
+                    errorMessage.innerText =
+                        "Invalid username or password.";
+
+                }
+
+            });
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Grand Palace Hotel - Reservation System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<script>
+    if (sessionStorage.getItem("loggedIn") !== "true") {
+        window.location.href = "login.html";
+    }
+</script>
+
+    <header class="header">
+
+        <div class="logo">
+            <span>🏨</span>
+            Gulbarga Palace
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#rooms">Rooms</a>
+            <a href="#booking">Reservation</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+    </header>
+
+    <section id="home" class="hero">
+
+        <div class="hero-content">
+
+            <p class="small-title">WELCOME TO GULBARGA PALACE</p>
+
+            <h1>Luxury Stay.<br>Beautiful Memories.</h1>
+
+            <p>
+                Experience comfort, luxury and excellent hospitality
+                with our premium hotel rooms.
+            </p>
+
+            <a href="#booking" class="btn">
+                Book Your Room
+            </a>
+
+        </div>
+
+    </section>
+a
+    <section class="features">
+
+        <div class="feature">
+            <span>🛏️</span>
+            <h3>Comfortable Rooms</h3>
+            <p>Clean and luxurious rooms.</p>
+        </div>
+
+        <div class="feature">
+            <span>❄️</span>
+            <h3>AC Rooms</h3>
+            <p>Cool and comfortable stay.</p>
+        </div>
+
+        <div class="feature">
+            <span>🍽️</span>
+            <h3>Restaurant</h3>
+            <p>Delicious food available.</p>
+        </div>
+
+        <div class="feature">
+            <span>📶</span>
+            <h3>Free Wi-Fi</h3>
+            <p>High-speed internet.</p>
+        </div>
+
+    </section>
+
+    <section id="rooms" class="rooms-section">
+
+        <div class="section-heading">
+
+            <p>OUR ROOMS</p>
+
+            <h2>Choose Your Perfect Room</h2>
+
+            <span>
+                Select from our comfortable AC and Non-AC rooms.
+            </span>
+
+        </div>
+
+
+        <div class="room-container">
+
+
+            <div class="room-card">
+
+                <img src="images/ac-delux.jpg"
+                     alt="AC Deluxe Room">
+
+                <div class="room-content">
+
+                    <span class="room-type">AC ROOM</span>
+
+                    <h3>Deluxe AC Room</h3>
+
+                    <p>
+                        Spacious room with air conditioning,
+                        Wi-Fi, TV and attached bathroom.
+                    </p>
+
+                    <div class="room-details">
+
+                        <span>👤 2 Guests</span>
+                        <span>❄️ AC</span>
+                        <span>📺 TV</span>
+
+                    </div>
+
+                    <div class="room-bottom">
+
+                        <strong>₹2,500 <small>/ night</small></strong>
+
+                        <button onclick="selectRoom('Deluxe AC Room', 2500)">
+                            Select
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="room-card">
+
+                <img src="images/ac-suite.jpg"
+                     alt="AC Suite Room">
+
+                <div class="room-content">
+
+                    <span class="room-type">AC SUITE</span>
+
+                    <h3>Luxury AC Suite</h3>
+
+                    <p>
+                        Premium suite with elegant interiors,
+                        king-size bed and luxury facilities.
+                    </p>
+
+                    <div class="room-details">
+
+                        <span>👤 4 Guests</span>
+                        <span>❄️ AC</span>
+                        <span>🛋️ Sofa</span>
+
+                    </div>
+
+                    <div class="room-bottom">
+
+                        <strong>₹4,500 <small>/ night</small></strong>
+
+                        <button onclick="selectRoom('Luxury AC Suite', 4500)">
+                            Select
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="room-card">
+
+                <img src="images/non ac.jpg"
+                     alt="Non AC Room">
+
+                <div class="room-content">
+
+                    <span class="room-type">NON-AC ROOM</span>
+
+                    <h3>Standard Non-AC Room</h3>
+
+                    <p>
+                        Affordable and comfortable room suitable
+                        for budget travellers.
+                    </p>
+
+                    <div class="room-details">
+
+                        <span>👤 2 Guests</span>
+                        <span>🌬️ Fan</span>
+                        <span>📺 TV</span>
+
+                    </div>
+
+                    <div class="room-bottom">
+
+                        <strong>₹1,500 <small>/ night</small></strong>
+
+                        <button onclick="selectRoom('Standard Non-AC Room', 1500)">
+                            Select
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="booking" class="booking-section">
+
+        <div class="section-heading">
+
+            <p>RESERVATION</p>
+
+            <h2>Book Your Room</h2>
+
+            <span>Enter your details to make a reservation.</span>
+
+        </div>
+
+
+        <div class="booking-container">
+
+            <form id="reservationForm">
+
+
+                <h3>Guest Details</h3>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label>Guest Name *</label>
+
+                        <input
+                            type="text"
+                            id="guestName"
+                            placeholder="Enter full name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Contact Number *</label>
+
+                        <input
+                            type="tel"
+                            id="contact"
+                            placeholder="Enter mobile number"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label>Email *</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Enter email address"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Number of Guests *</label>
+
+                        <select id="guests" required>
+
+                            <option value="">Select guests</option>
+
+                            <option value="1">1 Guest</option>
+
+                            <option value="2">2 Guests</option>
+
+                            <option value="3">3 Guests</option>
+
+                            <option value="4">4 Guests</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Address</label>
+
+                    <textarea
+                        id="address"
+                        placeholder="Enter your address"
+                    ></textarea>
+
+                </div>
+
+
+                <h3>Reservation Details</h3>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label>Check-in Date *</label>
+
+                        <input
+                            type="date"
+                            id="checkin"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Check-out Date *</label>
+
+                        <input
+                            type="date"
+                            id="checkout"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label>Room Type *</label>
+
+                        <select id="roomType" required>
+
+                            <option value="">Select room</option>
+
+                            <option value="Deluxe AC Room">
+                                Deluxe AC Room - ₹2,500
+                            </option>
+
+                            <option value="Luxury AC Suite">
+                                Luxury AC Suite - ₹4,500
+                            </option>
+
+                            <option value="Standard Non-AC Room">
+                                Standard Non-AC Room - ₹1,500
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Room Number *</label>
+
+                        <select id="roomNumber" required>
+
+                            <option value="">
+                                Select room number
+                            </option>
+
+                            <option value="101">101</option>
+                            <option value="102">102</option>
+                            <option value="103">103</option>
+
+                            <option value="201">201</option>
+                            <option value="202">202</option>
+                            <option value="203">203</option>
+
+                            <option value="301">301</option>
+                            <option value="302">302</option>
+
+                        </select>
+
+                    </div>
+
+                </div>           
+
+                <div class="availability-box">
+
+                    <span>●</span>
+
+                    <strong>Room Availability:</strong>
+
+                    <span id="availability">
+                        Please select room
+                    </span>
+
+                </div>
+
+                <div class="checkbox-group">
+
+                    <input
+                        type="checkbox"
+                        id="breakfast"
+                    >
+
+                    <label for="breakfast">
+                        Add Breakfast (+₹300 per guest/night)
+                    </label>
+
+                </div>
+
+
+                <h3>Payment Method</h3>
+
+
+                <div class="payment-options">
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="Cash"
+                            required
+                        >
+                        💵 Cash
+                    </label>
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="UPI"
+                        >
+                        📱 UPI
+                    </label>
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="Card"
+                        >
+                        💳 Card
+                    </label>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="reserve-btn"
+                >
+                    Confirm Reservation
+                </button>
+
+            </form>
+
+            <div class="summary">
+
+                <h3>Reservation Summary</h3>
+
+                <div class="summary-item">
+
+                    <span>Guest</span>
+
+                    <strong id="summaryGuest">
+                        -
+                    </strong>
+
+                </div>
+
+                <div class="summary-item">
+
+                    <span>Room</span>
+
+                    <strong id="summaryRoom">
+                        -
+                    </strong>
+
+                </div>
+
+                <div class="summary-item">
+
+                    <span>Room Number</span>
+
+                    <strong id="summaryRoomNo">
+                        -
+                    </strong>
+
+                </div>
+
+                <div class="summary-item">
+
+                    <span>Number of Nights</span>
+
+                    <strong id="summaryNights">
+                        0
+                    </strong>
+
+                </div>
+
+                <div class="summary-item">
+
+                    <span>Room Charges</span>
+
+                    <strong id="roomCharges">
+                        ₹0
+                    </strong>
+
+                </div>
+
+                <div class="summary-item">
+
+                    <span>Breakfast</span>
+
+                    <strong id="breakfastCharges">
+                        ₹0
+                    </strong>
+
+                </div>
+
+                <hr>
+
+                <div class="total">
+
+                    <span>Total Amount</span>
+
+                    <strong id="totalAmount">
+                        ₹0
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="contact" class="contact-section">
+
+        <h2>Contact Gulbarga Palace Hotel</h2>
+
+        <p>
+            📍 Karge Road, Gulbarga, Karnataka
+        </p>
+
+        <p>
+            📞 +91 1234567890
+        </p>
+
+        <p>
+            📧 reservations@gulbargapalace.com
+        </p>
+
+    </section>
+
+    <footer>
+
+        <p>
+            © 2026 Gulbarga Palace Hotel.
+            All Rights Reserved.
+        </p>
+
+    </footer>
+
+    <div id="successPopup" class="popup">
+
+        <div class="popup-content">
+
+            <div class="success-icon">
+                ✓
+            </div>
+
+            <h2>Reservation Confirmed!</h2>
+
+            <p id="confirmationMessage"></p>
+
+            <button onclick="closePopup()">
+                Done
+            </button>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
